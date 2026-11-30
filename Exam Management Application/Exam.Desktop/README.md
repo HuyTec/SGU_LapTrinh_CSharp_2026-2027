@@ -8,7 +8,7 @@ dotnet run --project Exam.Desktop
 ```
 
 Khởi động `Exam.Web` và SQL Server trước. Địa chỉ mặc định là
-`http://localhost:5180`; có thể sửa tại màn đăng nhập hoặc đặt biến môi trường:
+`https://localhost:60012` khi mở trực tiếp từ Visual Studio (cần chạy `Exam.Web` cùng lúc). Khi dùng `scripts/Start-Desktop.ps1`, mặc định là `http://localhost:5180`, khớp với `scripts/Start-Web.ps1`. Có thể sửa tại màn đăng nhập hoặc đặt biến môi trường:
 
 ```powershell
 $env:EXAM_API_URL = 'http://localhost:5180'

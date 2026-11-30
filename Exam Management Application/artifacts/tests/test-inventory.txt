@@ -1,0 +1,118 @@
+TEST INVENTORY - source snapshot 2026-11-21
+Total: 69 methods / 85 test cases
+
+AccountCategoryTests.cs
+  [SqlFact] AccountCategoriesExcludeAdministratorsBeforeCountingAndPaging (1 case(s))
+
+AdminQueryTests.cs
+  [SqlFact] ResourceListsReadOnlyTheirOwnDataAndDenyUnauthorizedResourcesWithoutQueries (1 case(s))
+  [SqlFact] CatalogAndAccountListQueryCountsDoNotGrowWithTheNumberOfAccounts (1 case(s))
+
+ClassRegistrationTests.cs
+  [SqlFact] LecturerCreatesOnlyWithinAssignedSubjectAndStudentSeesOwnMembership (1 case(s))
+  [SqlFact] RegistrationPersistsPhoneAndActivatesLecturer (1 case(s))
+  [SqlFact] LegacyRoleMigrationPreservesUserAndReassignsMembership (1 case(s))
+
+CsvStudentsTests.cs
+  [Fact] QuotedNamesAndEmbeddedLineBreaksRemainInTheCorrectColumns (1 case(s))
+  [Fact] EscapedQuotesAndAnEmptyFinalFieldArePreserved (1 case(s))
+  [Theory] MalformedCsvIsRejectedBeforeAnyImport (3 case(s))
+
+DeadlineMigrationTests.cs
+  [SqlFact] DeadlineMigrationExtendsOnlyUnfinishedAttemptsClippedByAdmissionClose (1 case(s))
+
+DockerDatabaseStartupTests.cs
+  [Theory] RejectsSqlEndpointsOutsideDocker (4 case(s))
+  [Theory] AllowsDockerDatabaseAndIsolatedTestDatabases (2 case(s))
+  [Fact] RequiresAnExplicitDatabase (1 case(s))
+
+ExamRulesTests.cs
+  [Theory] DeadlineAlwaysGivesTheFullDuration (4 case(s))
+  [Theory] TenPointExamsPreserveEarnedPointsAndRoundOnlyTheFinalScore (4 case(s))
+  [Fact] AdjacentSessionsDoNotOverlap (1 case(s))
+  [Fact] ASessionContainedInsideAnotherStillOverlaps (1 case(s))
+
+LecturerClassMembershipTests.cs
+  [SqlFact] LecturerClassPageAndMembershipRespectSubjectScope (1 case(s))
+  [SqlFact] LecturerEnrollmentAllowsOverlappingActivatedSessionsAndRemovalPreservesAttempts (1 case(s))
+
+LecturerSessionFlowTests.cs
+  [SqlFact] SessionValidationIdentifiesOnlyTheFieldThatNeedsCorrection (1 case(s))
+  [SqlFact] LecturerReplacesDraftClassAndActivationLocksConfiguration (1 case(s))
+  [SqlFact] PostponingClosedAdmissionsReopensThemAndCancellationKeepsItsRoster (1 case(s))
+
+MatrixTopicTests.cs
+  [SqlFact] TopicFiltersApplyBeforeCountingAndPagingWithinAssignedSubjects (1 case(s))
+  [SqlFact] MatrixLoadsEveryTopicAndBuildsPaperFromATopicBeyondTheFirstPage (1 case(s))
+
+PersonalDeadlinePublicationTests.cs
+  [SqlFact] PublicationShowsScoresButWithholdsAnswersUntilAdmissionsClose (1 case(s))
+  [SqlFact] PublicationWithholdsCorrectAnswersWhileAnotherCandidateIsWorking (1 case(s))
+  [SqlFact] PublicationOpensReviewAtTheLastDeadlineWithoutWaitingForTheWorker (1 case(s))
+  [SqlFact] PublicationKeepsScoreOnlyPrivateAfterEarlyAdmissionClosure (1 case(s))
+  [SqlFact] PublicationOpensCorrectAnswersAfterEarlyClosureAndTheLastSubmission (1 case(s))
+
+PersonalDeadlineTests.cs
+  [SqlFact] AdmissionClosingDoesNotShortenIndividualAttempts (1 case(s))
+
+ProfileTests.cs
+  [SqlFact] ProfileUpdatesOnlyContactFieldsAndRejectsStaleVersions (1 case(s))
+
+QuestionExcelImportTests.cs
+  [Fact] DownloadTemplateIsAnXlsxWithTheExpectedColumns (1 case(s))
+  [Fact] SubjectTemplateIncludesTopicChoicesAndDropdownValidation (1 case(s))
+
+RegistrationValidationTests.cs
+  [Theory] ValidatesPublicRegistration (5 case(s))
+
+ResetDemoMigrationTests.cs
+  [Fact] ResetCoversEveryMappedTableInForeignKeyOrderAndUsesAValidIdentityHash (1 case(s))
+  [SqlFact] DemoResetDeletesBusinessDataAndSessionsAndLeavesOnlyAnUnlockedAdministrator (1 case(s))
+
+ResultStatisticsTests.cs
+  [Fact] SummarySeparatesParticipationAndCountsFinishedBeforeAndAfterGrading (1 case(s))
+  [Fact] FilterMatchesNameOrCodeAndCombinesSearchWithStatus (1 case(s))
+  [Fact] EmptySessionHasZeroParticipants (1 case(s))
+
+SessionRosterMigrationTests.cs
+  [SqlFact] RosterMigrationBackfillsEligibleStudentsWithoutRepeatingOrReplacingRows (1 case(s))
+
+SessionSafeguardTests.cs
+  [SqlFact] AssignmentRemovalProtectsLiveSessionsAndPreservesReadOnlyHistoryAfterSubmission (1 case(s))
+  [SqlFact] AssignmentRemovalAllowsHistoryAccessAtTheLastDeadlineBeforeWorkerGrading (1 case(s))
+  [SqlFact] ActivationRejectsAnEmptyEligibleRosterWithoutWritingSnapshotsAndCanBeRetried (1 case(s))
+
+SessionVisibilityTests.cs
+  [SqlFact] ClosedSessionsStayVisibleUntilAndAfterTheLastPersonalDeadline (1 case(s))
+  [SqlFact] EarlyClosureStaysVisibleAndCompletesWhenTheLastCandidateSubmits (1 case(s))
+
+SqlExamTests.cs
+  [SqlFact] LecturerPublishesAndExportsOnlyOwnedSession (1 case(s))
+  [SqlFact] LecturerActivatesDraftForAssignedClassAndStudentCanJoin (1 case(s))
+  [SqlFact] PaperTotalCannotExceedTenWhenSavedOrMarkedReady (1 case(s))
+  [SqlFact] DemoClassMembershipIsPrivateAndJoiningTwiceIsIdempotent (1 case(s))
+  [SqlFact] CodeLookupRequiresClassAndDoesNotCreateAttempt (1 case(s))
+  [SqlFact] UpgradingLegacySessionPreservesAttemptsWithoutGrantingNewAccessFromRoster (1 case(s))
+  [SqlFact] DatabaseRejectsDuplicateSessionClassAndAccessCode (1 case(s))
+  [SqlFact] ConcurrentStartCreatesOneAttemptAndReturnsTheSameId (1 case(s))
+  [SqlFact] RepeatedStartKeepsTheOriginalAttemptAndDeadline (1 case(s))
+  [SqlFact] ConcurrentSubmitCreatesExactlyOneResult (1 case(s))
+  [SqlFact] SavingAtTheExactDeadlineIsRejected (1 case(s))
+  [SqlFact] AnotherStudentCannotOpenOrChangeTheAttempt (1 case(s))
+  [SqlFact] AnotherStudentCannotTriggerGradingOfAnExpiredAttempt (1 case(s))
+  [SqlFact] AttemptPayloadNeverContainsCorrectAnswerFields (1 case(s))
+  [SqlFact] AnOptionFromAnotherQuestionIsRejected (1 case(s))
+  [SqlFact] SnapshotAndGradingSurviveSourceChangesAndUnpublishedResultsStayHidden (1 case(s))
+  [SqlFact] ExpiryWorksWithoutAnOpenBrowserAndRepeatedSubmissionDoesNotCreateAnotherResult (1 case(s))
+  [SqlFact] ExpiryCommitsHealthyAttemptsWhenOneResultCannotBeWritten (1 case(s))
+  [SqlFact] StartingAfterTheSessionClosesDoesNotCreateAnAttempt (1 case(s))
+  [SqlFact] DatabaseItselfRejectsDuplicateAttemptsEvenWithoutCallingTheService (1 case(s))
+  [SqlFact] DatabaseItselfRejectsAnOptionOwnedByAnotherQuestion (1 case(s))
+
+StudentClassDetailsTests.cs
+  [SqlFact] ClassDetailRequiresMembershipAndHidesDraftCancelledAndWrongSubjectSessions (1 case(s))
+  [SqlFact] ClassDetailAndSessionDetailShareTheActivatedRosterInsteadOfCurrentMembership (1 case(s))
+
+WebLecturerFlowTests.cs
+  [SqlFact] WebLecturerWorkflowAndStudentClassNavigation (1 case(s))
+

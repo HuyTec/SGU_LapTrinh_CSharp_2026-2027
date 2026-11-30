@@ -26,7 +26,8 @@ public partial class ClassRegistrationTests : IAsyncLifetime
         services.AddDbContext<ExamDbContext>(o => o.UseSqlServer(connection.ConnectionString));
         services.AddIdentityCore<AppUser>().AddRoles<AppRole>().AddEntityFrameworkStores<ExamDbContext>();
         provider = services.BuildServiceProvider();
-        await Db.Database.MigrateAsync();
+        // Business tests seed their own users; the destructive reset is tested separately.
+        await Db.GetService<IMigrator>().MigrateAsync("20261120143000_SessionExamSnapshot");
         foreach (var role in new[] { "Lecturer", "Student" })
             Assert.True((await provider.GetRequiredService<RoleManager<AppRole>>().CreateAsync(new() { Name = role })).Succeeded);
     }
@@ -90,7 +91,7 @@ public partial class ClassRegistrationTests : IAsyncLifetime
         Db.UserRoles.Add(new() { UserId = user.Id, RoleId = role.Id });
         Db.AuthSessions.Add(new() { Id = Guid.NewGuid(), UserId = user.Id, ExpiresAt = DateTime.UtcNow.AddHours(1) });
         await Db.SaveChangesAsync();
-        await migrator.MigrateAsync();
+        await migrator.MigrateAsync("20261120143000_SessionExamSnapshot");
         Db.ChangeTracker.Clear();
         Assert.False(await Db.Roles.AnyAsync(r => r.Name == "ExamOfficer"));
         var lecturer = await Db.Roles.SingleAsync(r => r.Name == "Lecturer");

@@ -38,7 +38,8 @@ public partial class SqlExamTests : IAsyncLifetime
         options = new DbContextOptionsBuilder<ExamDbContext>().UseSqlServer(connection.ConnectionString,
             sql => sql.EnableRetryOnFailure()).Options;
         await using var db = NewContext();
-        await db.Database.MigrateAsync();
+        // Keep business fixtures before the separately tested destructive demo reset.
+        await db.GetService<IMigrator>().MigrateAsync("20261120143000_SessionExamSnapshot");
         var student = new AppUser { UserName = "student", FullName = "Thí sinh A", StudentCode = "TEST001" };
         var other = new AppUser { UserName = "other", FullName = "Thí sinh B", StudentCode = "TEST002" };
         var teacher = new AppUser { UserName = "teacher", FullName = "Giảng viên" };
@@ -341,7 +342,7 @@ public partial class SqlExamTests : IAsyncLifetime
         }
 
         await using var upgraded = NewContext();
-        await upgraded.Database.MigrateAsync();
+        await upgraded.GetService<IMigrator>().MigrateAsync("20261120143000_SessionExamSnapshot");
         var service = Service(upgraded);
         var session = await upgraded.ExamSessions.Include(s => s.Classes).SingleAsync();
         Assert.Null(session.AccessCode);

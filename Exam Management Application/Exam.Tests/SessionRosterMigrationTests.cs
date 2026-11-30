@@ -55,7 +55,7 @@ public partial class ClassRegistrationTests
         var migrator = Db.GetService<IMigrator>();
         await migrator.MigrateAsync(previous);
         Db.ChangeTracker.Clear();
-        var script = migrator.GenerateScript(previous, options: MigrationsSqlGenerationOptions.Idempotent);
+        var script = migrator.GenerateScript(previous, "20261120143000_SessionExamSnapshot", options: MigrationsSqlGenerationOptions.Idempotent);
         var batches = Regex.Split(script, @"(?im)^[ \t]*GO[ \t]*\r?$").Where(batch => !string.IsNullOrWhiteSpace(batch)).ToArray();
         await Db.Database.OpenConnectionAsync();
         try

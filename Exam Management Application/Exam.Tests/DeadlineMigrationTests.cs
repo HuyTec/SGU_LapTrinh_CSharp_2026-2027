@@ -30,7 +30,7 @@ public partial class ClassRegistrationTests
         Db.AddRange(running, ended);
         await Db.SaveChangesAsync();
         await Db.GetService<IMigrator>().MigrateAsync("20261117160000_RetireExamOfficer");
-        await Db.Database.MigrateAsync();
+        await Db.GetService<IMigrator>().MigrateAsync("20261120143000_SessionExamSnapshot");
         Db.ChangeTracker.Clear();
         Assert.Equal(now.AddMinutes(20), (await Db.Attempts.SingleAsync(a => a.Id == running.Id)).Deadline);
         Assert.Equal(now.AddMinutes(5), (await Db.Attempts.SingleAsync(a => a.Id == ended.Id)).Deadline);

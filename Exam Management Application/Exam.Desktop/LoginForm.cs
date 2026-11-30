@@ -10,6 +10,7 @@ public sealed partial class LoginForm : Form
     public LoginForm()
     {
         InitializeComponent();
+        address.Text = "https://localhost:60012";
         roleLabel.Visible = role.Visible = roleNote.Visible = register.Visible = false;
     }
 
@@ -82,6 +83,10 @@ public sealed partial class LoginForm : Form
     {
         if(!Uri.TryCreate(address.Text.Trim().TrimEnd('/')+"/",UriKind.Absolute,out var server)||server.Scheme is not("http" or "https")||!string.IsNullOrEmpty(server.UserInfo))
             throw new InvalidOperationException("Vui lòng nhập địa chỉ máy chủ HTTP hoặc HTTPS hợp lệ.");
+        // The local Visual Studio profile reserves port 60012 for HTTPS.
+        if (server.IsLoopback && server.Port == 60012 && server.Scheme == Uri.UriSchemeHttp)
+            server = new UriBuilder(server) { Scheme = Uri.UriSchemeHttps, Port = 60012 }.Uri;
+        address.Text = server.AbsoluteUri.TrimEnd('/');
         return server;
     }
     private async Task LoginAsync(ExamApiClient api)
@@ -99,7 +104,19 @@ public sealed partial class LoginForm : Form
             using(var main=new MainForm(api)){main.ShowDialog();logoutNotice=main.LogoutNotice;}
             Show();ShowStatus(logoutNotice??"Đã đăng xuất. Bạn có thể đăng nhập lại.",logoutNotice!=null);userName.Focus();
         }
-        catch(Exception ex){ShowStatus(ex is HttpRequestException?"Không kết nối được máy chủ. Kiểm tra địa chỉ và chứng chỉ HTTPS.":ex.Message,true);}
+        catch (HttpRequestException)
+        {
+            settings.Visible = true;
+            serverToggle.Text = "Ẩn cài đặt máy chủ";
+            ShowStatus($"Không kết nối được {address.Text}. Hãy chạy Exam.Web và kiểm tra địa chỉ này trên trình duyệt. Nếu trình duyệt báo lỗi chứng chỉ HTTPS, hãy xác thực chứng chỉ phát triển.", true);
+        }
+        catch (OperationCanceledException)
+        {
+            settings.Visible = true;
+            serverToggle.Text = "Ẩn cài đặt máy chủ";
+            ShowStatus($"Máy chủ {address.Text} chưa phản hồi. Kiểm tra Exam.Web đang chạy rồi thử lại.", true);
+        }
+        catch (Exception ex) { ShowStatus(ex.Message, true); }
         finally{busy=false;login.Enabled=true;address.Enabled=true;}
     }
     private void ShowStatus(string text,bool isError=false){status.ForeColor=isError?Theme.Danger:Theme.Muted;status.Text=text;status.AccessibleName=text;}

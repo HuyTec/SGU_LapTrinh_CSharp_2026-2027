@@ -48,6 +48,10 @@ Link báo cáo Nghiệp vụ GG Sheets:
 
 [docs.google.com/spreadsheets/d/10sSsgNXNt2c-S9SLn9rWQej7txwzoXuFAWfPI9gzFOc/edit?usp=sharing](https://docs.google.com/spreadsheets/d/10sSsgNXNt2c-S9SLn9rWQej7txwzoXuFAWfPI9gzFOc/edit?usp=sharing)
 
+Link các sơ đồ UC và Activity:
+
+[drive.google.com/file/d/1SQcn9H-fTRdWMS4bJIXEEjlklIxWqY_b/view?usp=sharing](https://drive.google.com/file/d/1SQcn9H-fTRdWMS4bJIXEEjlklIxWqY_b/view?usp=sharing)
+
 ### Thử lớp trên Web thí sinh
 
 Chỉ chạy trên SQL Docker local, database **ExamAppDocker**, sau migration và seed tài khoản demo:
@@ -60,9 +64,24 @@ Sau khi dữ liệu demo và thành viên lớp đã được tạo, thí sinh �
 
 Link draw.io sơ đồ: [drive.google.com/file/d/1SQcn9H-fTRdWMS4bJIXEEjlklIxWqY_b/view?usp=sharing](https://drive.google.com/file/d/1SQcn9H-fTRdWMS4bJIXEEjlklIxWqY_b/view?usp=sharing)
 
+### Đăng nhập admin desktop
+
+* **Tên đăng nhập:**`admin`
+* **Mật khẩu:**`KGdS07mcrcHm0yo8Acbh+viXAa1!`
+* **Đăng nhập tại:** ứng dụng  **Exam.Desktop (WinForms)** .
+
+Rebuild migration mới trên docker:
+
+```Shell
+$env:ASPNETCORE_ENVIRONMENT = 'Development'
+dotnet tool restore
+dotnet build '.\Exam Management Application.slnx' -m:1
+dotnet ef database update --project .\Exam.Data --startup-project .\Exam.Web --no-build
+```
+
 ## Cấu trúc thư mục
 
-```text
+```LaTeX
 Exam Management Application/
 ├── Exam Management Application.slnx
 ├── Exam.Web/           # Web MVC cho thí sinh, giảng viên và API cho Desktop

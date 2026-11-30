@@ -55,6 +55,7 @@ public sealed partial class LoginForm
         processTwo = new Label();
         processThree = new Label();
         brandFootnote = new Label();
+        illustration = new AcademicIllustration();
         right = new Panel();
         form = new TableLayoutPanel();
         eyebrow = new Label();
@@ -64,20 +65,19 @@ public sealed partial class LoginForm
         passwordLabel = new Label();
         passwordRow = new TableLayoutPanel();
         password = new TextBox();
+        reveal = new UiButton();
         roleLabel = new Label();
         role = new ComboBox();
         roleNote = new Label();
         passwordNote = new Label();
         status = new Label();
         links = new FlowLayoutPanel();
-        footnote = new Label();
-        heading = new Label();
-        illustration = new AcademicIllustration();
-        reveal = new UiButton();
-        login = new UiButton();
-        serverToggle = new UiButton();
         help = new UiButton();
         register = new UiButton();
+        footnote = new Label();
+        heading = new Label();
+        login = new UiButton();
+        serverToggle = new UiButton();
         settings = new TableLayoutPanel();
         address = new TextBox();
         errors = new ErrorProvider(components);
@@ -88,6 +88,8 @@ public sealed partial class LoginForm
         right.SuspendLayout();
         form.SuspendLayout();
         passwordRow.SuspendLayout();
+        links.SuspendLayout();
+        settings.SuspendLayout();
         ((ISupportInitialize)errors).BeginInit();
         SuspendLayout();
         // 
@@ -126,6 +128,7 @@ public sealed partial class LoginForm
         brandLayout.Controls.Add(brandHeading, 0, 0);
         brandLayout.Controls.Add(process, 0, 2);
         brandLayout.Controls.Add(brandFootnote, 0, 3);
+        brandLayout.Controls.Add(illustration, 0, 1);
         brandLayout.Dock = DockStyle.Fill;
         brandLayout.Location = new Point(0, 0);
         brandLayout.Name = "brandLayout";
@@ -220,6 +223,16 @@ public sealed partial class LoginForm
         brandFootnote.TabIndex = 3;
         brandFootnote.Text = "Một hệ thống · Dữ liệu dùng chung";
         // 
+        // illustration
+        // 
+        illustration.AccessibleName = "Minh họa trang sách và đề thi";
+        illustration.AccessibleRole = AccessibleRole.Graphic;
+        illustration.Dock = DockStyle.Fill;
+        illustration.Location = new Point(35, 115);
+        illustration.Name = "illustration";
+        illustration.Size = new Size(366, 376);
+        illustration.TabIndex = 4;
+        // 
         // right
         // 
         right.AutoScroll = true;
@@ -253,6 +266,9 @@ public sealed partial class LoginForm
         form.Controls.Add(links, 0, 15);
         form.Controls.Add(footnote, 0, 16);
         form.Controls.Add(heading, 0, 1);
+        form.Controls.Add(login, 0, 11);
+        form.Controls.Add(serverToggle, 0, 13);
+        form.Controls.Add(settings, 0, 14);
         form.Dock = DockStyle.Top;
         form.Location = new Point(42, 24);
         form.Margin = new Padding(0);
@@ -275,7 +291,7 @@ public sealed partial class LoginForm
         form.RowStyles.Add(new RowStyle());
         form.RowStyles.Add(new RowStyle());
         form.RowStyles.Add(new RowStyle());
-        form.Size = new Size(520, 468);
+        form.Size = new Size(520, 643);
         form.TabIndex = 0;
         // 
         // eyebrow
@@ -344,13 +360,14 @@ public sealed partial class LoginForm
         passwordRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         passwordRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 96F));
         passwordRow.Controls.Add(password, 0, 0);
+        passwordRow.Controls.Add(reveal, 1, 0);
         passwordRow.Dock = DockStyle.Fill;
         passwordRow.Location = new Point(0, 222);
         passwordRow.Margin = new Padding(0, 0, 0, 16);
         passwordRow.Name = "passwordRow";
         passwordRow.RowCount = 1;
         passwordRow.RowStyles.Add(new RowStyle());
-        passwordRow.Size = new Size(520, 27);
+        passwordRow.Size = new Size(520, 40);
         passwordRow.TabIndex = 6;
         // 
         // password
@@ -367,11 +384,30 @@ public sealed partial class LoginForm
         password.TabIndex = 0;
         password.UseSystemPasswordChar = true;
         // 
+        // reveal
+        // 
+        reveal.AccessibleName = "Hiện mật khẩu";
+        reveal.BackColor = Color.White;
+        reveal.Dock = DockStyle.Fill;
+        reveal.FlatStyle = FlatStyle.Flat;
+        reveal.Font = new Font("Arial", 10F);
+        reveal.ForeColor = Color.FromArgb(30, 78, 140);
+        reveal.Kind = UiButtonKind.Ghost;
+        reveal.Location = new Point(424, 0);
+        reveal.Margin = new Padding(0, 0, 8, 0);
+        reveal.MinimumSize = new Size(0, 32);
+        reveal.Name = "reveal";
+        reveal.Padding = new Padding(16, 8, 16, 8);
+        reveal.Size = new Size(88, 40);
+        reveal.TabIndex = 1;
+        reveal.Text = "Hiện";
+        reveal.UseVisualStyleBackColor = false;
+        // 
         // roleLabel
         // 
         roleLabel.AutoSize = true;
         roleLabel.ForeColor = Color.FromArgb(31, 41, 55);
-        roleLabel.Location = new Point(0, 265);
+        roleLabel.Location = new Point(0, 278);
         roleLabel.Margin = new Padding(0, 0, 0, 6);
         roleLabel.Name = "roleLabel";
         roleLabel.Size = new Size(134, 19);
@@ -385,7 +421,7 @@ public sealed partial class LoginForm
         role.DisplayMember = "Label";
         role.Dock = DockStyle.Fill;
         role.DropDownStyle = ComboBoxStyle.DropDownList;
-        role.Location = new Point(0, 290);
+        role.Location = new Point(0, 303);
         role.Margin = new Padding(0, 0, 0, 16);
         role.Name = "role";
         role.Size = new Size(520, 27);
@@ -396,7 +432,7 @@ public sealed partial class LoginForm
         roleNote.AutoSize = true;
         roleNote.Font = new Font("Arial", 9F);
         roleNote.ForeColor = Color.FromArgb(98, 109, 124);
-        roleNote.Location = new Point(0, 334);
+        roleNote.Location = new Point(0, 346);
         roleNote.Margin = new Padding(0, 0, 0, 16);
         roleNote.Name = "roleNote";
         roleNote.Size = new Size(311, 17);
@@ -408,7 +444,7 @@ public sealed partial class LoginForm
         passwordNote.AutoSize = true;
         passwordNote.Font = new Font("Arial", 9F);
         passwordNote.ForeColor = Color.FromArgb(98, 109, 124);
-        passwordNote.Location = new Point(0, 367);
+        passwordNote.Location = new Point(0, 379);
         passwordNote.Margin = new Padding(0, 0, 0, 12);
         passwordNote.Name = "passwordNote";
         passwordNote.Size = new Size(253, 17);
@@ -420,7 +456,7 @@ public sealed partial class LoginForm
         status.AccessibleRole = AccessibleRole.StatusBar;
         status.AutoSize = true;
         status.ForeColor = Color.FromArgb(98, 109, 124);
-        status.Location = new Point(0, 404);
+        status.Location = new Point(0, 460);
         status.Margin = new Padding(0, 8, 0, 8);
         status.MaximumSize = new Size(520, 0);
         status.Name = "status";
@@ -430,19 +466,55 @@ public sealed partial class LoginForm
         // links
         // 
         links.AutoSize = true;
+        links.Controls.Add(help);
+        links.Controls.Add(register);
         links.Dock = DockStyle.Fill;
-        links.Location = new Point(0, 441);
+        links.Location = new Point(0, 576);
         links.Margin = new Padding(0, 10, 0, 0);
         links.Name = "links";
-        links.Size = new Size(520, 1);
+        links.Size = new Size(520, 40);
         links.TabIndex = 15;
+        // 
+        // help
+        // 
+        help.AutoSize = true;
+        help.BackColor = Color.White;
+        help.FlatStyle = FlatStyle.Flat;
+        help.Font = new Font("Arial", 10F);
+        help.ForeColor = Color.FromArgb(30, 78, 140);
+        help.Kind = UiButtonKind.Ghost;
+        help.Location = new Point(0, 0);
+        help.Margin = new Padding(0, 0, 8, 0);
+        help.Name = "help";
+        help.Padding = new Padding(16, 8, 16, 8);
+        help.Size = new Size(124, 40);
+        help.TabIndex = 0;
+        help.Text = "Hướng dẫn";
+        help.UseVisualStyleBackColor = false;
+        // 
+        // register
+        // 
+        register.AutoSize = true;
+        register.BackColor = Color.White;
+        register.FlatStyle = FlatStyle.Flat;
+        register.Font = new Font("Arial", 10F);
+        register.ForeColor = Color.FromArgb(30, 78, 140);
+        register.Kind = UiButtonKind.Ghost;
+        register.Location = new Point(132, 0);
+        register.Margin = new Padding(0, 0, 8, 0);
+        register.Name = "register";
+        register.Padding = new Padding(16, 8, 16, 8);
+        register.Size = new Size(173, 40);
+        register.TabIndex = 1;
+        register.Text = "Đăng ký tài khoản";
+        register.UseVisualStyleBackColor = false;
         // 
         // footnote
         // 
         footnote.AutoSize = true;
         footnote.Font = new Font("Arial", 9F);
         footnote.ForeColor = Color.FromArgb(98, 109, 124);
-        footnote.Location = new Point(0, 451);
+        footnote.Location = new Point(0, 626);
         footnote.Margin = new Padding(0, 10, 0, 0);
         footnote.MaximumSize = new Size(520, 0);
         footnote.Name = "footnote";
@@ -462,6 +534,64 @@ public sealed partial class LoginForm
         heading.TabIndex = 1;
         heading.Text = "Chào mừng trở lại";
         // 
+        // login
+        // 
+        login.BackColor = Color.White;
+        login.Dock = DockStyle.Fill;
+        login.FlatStyle = FlatStyle.Flat;
+        login.Font = new Font("Arial", 10F);
+        login.ForeColor = Color.FromArgb(30, 78, 140);
+        login.Location = new Point(0, 408);
+        login.Margin = new Padding(0, 0, 8, 0);
+        login.MinimumSize = new Size(0, 44);
+        login.Name = "login";
+        login.Padding = new Padding(16, 8, 16, 8);
+        login.Size = new Size(512, 44);
+        login.TabIndex = 17;
+        login.Text = "Đăng nhập";
+        login.UseVisualStyleBackColor = false;
+        // 
+        // serverToggle
+        // 
+        serverToggle.AutoSize = true;
+        serverToggle.BackColor = Color.White;
+        serverToggle.FlatStyle = FlatStyle.Flat;
+        serverToggle.Font = new Font("Arial", 10F);
+        serverToggle.ForeColor = Color.FromArgb(30, 78, 140);
+        serverToggle.Kind = UiButtonKind.Ghost;
+        serverToggle.Location = new Point(0, 487);
+        serverToggle.Margin = new Padding(0, 0, 8, 0);
+        serverToggle.Name = "serverToggle";
+        serverToggle.Padding = new Padding(16, 8, 16, 8);
+        serverToggle.Size = new Size(162, 40);
+        serverToggle.TabIndex = 18;
+        serverToggle.Text = "Cài đặt máy chủ";
+        serverToggle.UseVisualStyleBackColor = false;
+        // 
+        // settings
+        // 
+        settings.AutoSize = true;
+        settings.ColumnCount = 1;
+        settings.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        settings.Controls.Add(address, 0, 0);
+        settings.Dock = DockStyle.Top;
+        settings.Location = new Point(3, 530);
+        settings.Name = "settings";
+        settings.RowCount = 1;
+        settings.RowStyles.Add(new RowStyle());
+        settings.Size = new Size(514, 33);
+        settings.TabIndex = 19;
+        // 
+        // address
+        // 
+        address.AccessibleName = "Địa chỉ máy chủ";
+        address.Dock = DockStyle.Fill;
+        address.Location = new Point(3, 3);
+        address.Name = "address";
+        address.Size = new Size(508, 27);
+        address.TabIndex = 0;
+        address.Text = "http://localhost:5180";
+        // 
         // errors
         // 
         errors.BlinkStyle = ErrorBlinkStyle.NeverBlink;
@@ -469,6 +599,7 @@ public sealed partial class LoginForm
         // 
         // LoginForm
         // 
+        AcceptButton = login;
         AutoScaleDimensions = new SizeF(120F, 120F);
         AutoScaleMode = AutoScaleMode.Dpi;
         BackColor = Color.FromArgb(245, 247, 250);
@@ -480,43 +611,6 @@ public sealed partial class LoginForm
         Name = "LoginForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Exam — Không gian khảo thí";
-        illustration.Dock = DockStyle.Fill;
-        brandLayout.Controls.Add(illustration, 0, 1);
-        reveal.Text = "Hiện";
-        reveal.AccessibleName = "Hiện mật khẩu";
-        reveal.Kind = UiButtonKind.Ghost;
-        reveal.Dock = DockStyle.Fill;
-        reveal.MinimumSize = new Size(0, 32);
-        passwordRow.Controls.Add(reveal, 1, 0);
-        login.Text = "Đăng nhập";
-        login.Dock = DockStyle.Fill;
-        login.MinimumSize = new Size(0, 44);
-        form.Controls.Add(login, 0, 11);
-        AcceptButton = login;
-        serverToggle.Text = "Cài đặt máy chủ";
-        serverToggle.Kind = UiButtonKind.Ghost;
-        serverToggle.AutoSize = true;
-        form.Controls.Add(serverToggle, 0, 13);
-        settings.AutoSize = true;
-        settings.Dock = DockStyle.Top;
-        settings.ColumnCount = 1;
-        settings.RowCount = 1;
-        settings.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        settings.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        address.Text = "http://localhost:5180";
-        address.AccessibleName = "Địa chỉ máy chủ";
-        address.Dock = DockStyle.Fill;
-        settings.Controls.Add(address, 0, 0);
-        form.Controls.Add(settings, 0, 14);
-        help.Text = "Hướng dẫn";
-        help.Kind = UiButtonKind.Ghost;
-        help.AutoSize = true;
-        links.Controls.Add(help);
-        register.Text = "Đăng ký tài khoản";
-        register.Kind = UiButtonKind.Ghost;
-        register.AutoSize = true;
-        links.Controls.Add(register);
-
         columns.ResumeLayout(false);
         brand.ResumeLayout(false);
         brandLayout.ResumeLayout(false);
@@ -529,6 +623,10 @@ public sealed partial class LoginForm
         form.PerformLayout();
         passwordRow.ResumeLayout(false);
         passwordRow.PerformLayout();
+        links.ResumeLayout(false);
+        links.PerformLayout();
+        settings.ResumeLayout(false);
+        settings.PerformLayout();
         ((ISupportInitialize)errors).EndInit();
         ResumeLayout(false);
     }
